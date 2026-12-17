@@ -296,6 +296,90 @@ h3 {
   font-size: 13px;
 }
 
+.note-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-list li + li {
+  margin-top: 6px;
+}
+
+.note-list a,
+.note h2 a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.more {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.more a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.more a:hover {
+  color: var(--text);
+}
+
+.notes-page .intro {
+  padding: 16px 0 24px;
+}
+
+.notes-page h1 {
+  font-size: 24px;
+}
+
+.notes-page .lead {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.note {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+
+.note h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.note p {
+  margin: 8px 0 0;
+}
+
+.note .note-meta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.note h3 {
+  margin: 16px 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.note ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.note code {
+  font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 .race {
   padding: 16px;
   border: 1px solid var(--line);
