@@ -6,7 +6,6 @@ ROOT = Path(__file__).parent
 SRC = ROOT / "_notes"
 OUT = ROOT / "notes"
 TEMPLATES = ROOT / "_templates"
-LATEST = 3
 NAME = re.compile(r"(\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)")
 BULLET = re.compile(r"(?:[-*]\s+|・)")
 INLINE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)|`([^`]+)`|(https?://[^\s<]+)")
@@ -121,20 +120,6 @@ def index_item(note):
     return [f'<li><a href="{note["slug"]}.html">', *(f"  {p}" for p in parts), "</a></li>"]
 
 
-def inject(path, name, lines):
-    pattern = re.compile(rf"^([ \t]*)<!-- {name} -->\n.*?^[ \t]*<!-- /{name} -->", re.S | re.M)
-
-    def repl(m):
-        indent = m.group(1)
-        inner = "".join(f"{indent}{line}\n" for line in lines)
-        return f"{indent}<!-- {name} -->\n{inner}{indent}<!-- /{name} -->"
-
-    text, count = pattern.subn(repl, path.read_text(encoding="utf-8"))
-    if count != 1:
-        raise SystemExit(f"{path.name} に <!-- {name} --> と <!-- /{name} --> が見つかりません")
-    path.write_text(text, encoding="utf-8")
-
-
 def main():
     notes = sorted((parse(p) for p in SRC.glob("*.md")), key=lambda n: (n["num"], n["slug"]), reverse=True)
     slugs = [n["slug"] for n in notes]
@@ -157,8 +142,6 @@ def main():
     for name, text in pages.items():
         (OUT / name).write_text(text, encoding="utf-8")
 
-    latest = [f'<li><a href="notes/{n["slug"]}.html">{html.escape(n["title"])}</a></li>' for n in notes[:LATEST]]
-    inject(ROOT / "index.html", "latest-notes", latest)
     print(f"{len(notes)} 件のメモを notes/ に書き出しました")
 
 

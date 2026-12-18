@@ -296,17 +296,6 @@ h3 {
   font-size: 13px;
 }
 
-.note-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.note-list li + li {
-  margin-top: 6px;
-}
-
-.note-list a,
 .note h1 a {
   color: inherit;
   text-decoration-thickness: 1px;
@@ -314,8 +303,7 @@ h3 {
 }
 
 .more {
-  margin: 12px 0 0;
-  font-size: 14px;
+  margin: 0;
 }
 
 .more a {
